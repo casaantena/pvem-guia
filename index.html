@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IA, Política y Democracia — Guía del participante</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,300&family=DM+Mono:wght@400;500&family=Jost:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --gris: #282828;
@@ -397,10 +397,14 @@ footer .logos {
   margin-bottom: 20px;
 }
 footer .logo-text {
+  font-family: 'Jost', -apple-system, sans-serif;
   color: var(--blanco);
-  font-weight: 700;
-  font-size: 14px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
+footer .logo-text .casa { font-weight: 500; opacity: 0.85; }
+footer .logo-text .antena { font-weight: 800; }
 footer .leyenda {
   max-width: 500px;
   margin: 16px auto 0;
@@ -1008,10 +1012,10 @@ footer .leyenda {
 <!-- FOOTER -->
 <footer>
   <div class="logos" aria-label="Casa Antena">
-    <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" aria-hidden="true">
+    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" aria-hidden="true">
       <path d="M 0 50 A 50 50 0 0 1 100 50 L 100 100 L 50 50 L 0 100 Z"/>
     </svg>
-    <span class="logo-text">CasaAntena</span>
+    <span class="logo-text"><span class="casa">Casa</span><span class="antena">Antena</span></span>
   </div>
   <p>IA, Política y Democracia<br>Tus derechos, tus herramientas, tu criterio</p>
   <p style="margin-top:8px">Mayo – Junio 2026</p>
