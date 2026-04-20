@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA, Política y Democracia — Guía del participante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gris: #282828;
+  --amarillo: #FFCC33;
+  --blanco: #FFFFFF;
+  --gris-claro: #F5F5F5;
+  --gris-medio: #888888;
+  --gris-línea: #E0E0E0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-weight: 300;
+  color: var(--gris);
+  background: var(--blanco);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--gris);
+  padding: 12px 20px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+nav a:hover, nav a:active { background: rgba(255,204,51,0.2); }
+nav a.active { background: var(--amarillo); color: var(--gris); }
+
+/* HERO */
+.hero {
+  background: var(--gris);
+  color: var(--blanco);
+  padding: 60px 24px 48px;
+  text-align: center;
+}
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amarillo);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.hero h1 span { color: var(--amarillo); }
+.hero p {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  max-width: 500px;
+  margin: 0 auto;
+}
+.hero-dates {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-date {
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.hero-date .num {
+  font-family: 'DM Mono', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--amarillo);
+}
+.hero-date .label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* SECTIONS */
+section {
+  padding: 48px 24px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+section + section { border-top: 1px solid var(--gris-línea); }
+
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--gris-medio);
+  margin-bottom: 8px;
+}
+h2 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+h2 span { color: var(--amarillo); background: var(--gris); padding: 2px 8px; border-radius: 4px; }
+.section-subtitle {
+  font-size: 15px;
+  color: var(--gris-medio);
+  margin-bottom: 32px;
+}
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 32px 0 12px;
+}
+p { margin-bottom: 16px; }
+
+/* SESSION HEADER */
+.session-header {
+  background: var(--gris);
+  color: var(--blanco);
+  padding: 40px 24px;
+  margin: 0 -24px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+.session-header .session-badge {
+  display: inline-block;
+  background: var(--amarillo);
+  color: var(--gris);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.session-header h2 {
+  color: var(--blanco);
+  font-size: 24px;
+}
+.session-header h2 span { background: none; padding: 0; }
+.session-header .session-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 8px;
+}
+
+/* CHECKLIST */
+.checklist { list-style: none; margin: 16px 0 24px; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gris-línea);
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--amarillo);
+  cursor: pointer;
+}
+.checklist label { cursor: pointer; }
+
+/* CARDS */
+.card {
+  background: var(--gris-claro);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 20px 0;
+}
+.card-dark {
+  background: var(--gris);
+  color: var(--blanco);
+}
+.card-accent {
+  background: var(--amarillo);
+  color: var(--gris);
+}
+.card h3 { margin-top: 0; }
+.card-dark h3 { color: var(--amarillo); }
+
+/* CREATIVO TABLE */
+.creativo-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 14px;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.creativo-table th {
+  background: var(--gris);
+  color: var(--blanco);
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.creativo-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--gris-línea);
+  vertical-align: top;
+}
+.creativo-table tr:last-child td { border-bottom: none; }
+.creativo-letter {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  background: var(--amarillo);
+  color: var(--gris);
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.creativo-essential {
+  background: var(--gris);
+  color: var(--amarillo);
+}
+
+/* TOOL CARDS */
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.tool-card {
+  border: 2px solid var(--gris-línea);
+  border-radius: 12px;
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+.tool-card:active { border-color: var(--amarillo); }
+.tool-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.tool-card p {
+  font-size: 13px;
+  color: var(--gris-medio);
+  margin-bottom: 8px;
+}
+.tool-card a {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--gris);
+  background: var(--amarillo);
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* FLOWCHART */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 20px 0;
+}
+.flow-step {
+  background: var(--gris-claro);
+  border-radius: 12px;
+  padding: 16px 20px;
+  position: relative;
+}
+.flow-step + .flow-step { margin-top: 0; }
+.flow-arrow {
+  text-align: center;
+  font-size: 20px;
+  color: var(--gris-medio);
+  padding: 4px 0;
+}
+.flow-step .step-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--amarillo);
+  background: var(--gris);
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+/* COMMITMENTS */
+.commitment-input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--gris-línea);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  padding: 8px 0;
+  margin: 4px 0 16px;
+  color: var(--gris);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.commitment-input:focus { border-color: var(--amarillo); }
+
+/* ARCO TABLE */
+.arco-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.arco-table th {
+  background: var(--amarillo);
+  color: var(--gris);
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 13px;
+}
+.arco-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--gris-línea);
+  vertical-align: top;
+}
+.arco-letter {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* HIGHLIGHT */
+.highlight {
+  border-left: 4px solid var(--amarillo);
+  padding-left: 16px;
+  margin: 20px 0;
+  font-size: 15px;
+}
+.highlight strong { font-weight: 700; }
+
+/* FOOTER */
+footer {
+  background: var(--gris);
+  color: rgba(255,255,255,0.5);
+  padding: 40px 24px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+}
+footer .logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+footer .logo-text {
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 14px;
+}
+footer .leyenda {
+  max-width: 500px;
+  margin: 16px auto 0;
+  font-size: 10px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.35);
+}
+
+/* RETO */
+.reto-card {
+  background: var(--amarillo);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 24px 0;
+}
+.reto-card h3 {
+  margin-top: 0;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.reto-card p { font-size: 14px; margin-bottom: 8px; }
+.reto-card textarea {
+  width: 100%;
+  border: 2px solid rgba(40,40,40,0.2);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.6);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  padding: 12px;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+  color: var(--gris);
+}
+.reto-card textarea:focus { border-color: var(--gris); }
+
+/* COLUMNS ON BIGGER SCREENS */
+@media (min-width: 480px) {
+  .hero-dates { grid-template-columns: repeat(4, 1fr); }
+  .tool-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 640px) {
+  section { padding: 56px 32px; }
+  h2 { font-size: 30px; }
+  .hero h1 { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#s1">S1 Confianza</a>
+  <a href="#s2">S2 Autonomía</a>
+  <a href="#creativo">CREATIVO</a>
+  <a href="#s3">S3 Criterio</a>
+  <a href="#s4">S4 Acción</a>
+  <a href="#herramientas">Herramientas</a>
+  <a href="#glosario">Glosario</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <div class="hero-label">Guía del participante</div>
+  <h1>IA, Política y <span>Democracia</span></h1>
+  <p>Tus derechos, tus herramientas, tu criterio</p>
+  <div class="hero-dates">
+    <div class="hero-date">
+      <div class="num">S1</div>
+      <div class="label">6 mayo</div>
+    </div>
+    <div class="hero-date">
+      <div class="num">S2</div>
+      <div class="label">20 mayo</div>
+    </div>
+    <div class="hero-date">
+      <div class="num">S3</div>
+      <div class="label">3 junio</div>
+    </div>
+    <div class="hero-date">
+      <div class="num">S4</div>
+      <div class="label">17 junio</div>
+    </div>
+  </div>
+</div>
+
+<!-- BIENVENIDA -->
+<section>
+  <div class="section-num">00</div>
+  <h2>Bienvenida</h2>
+  <p>Este no es un manual que lees una vez. Es una herramienta que usas cada vez que interactúas con inteligencia artificial, verificas una noticia o proteges tus cuentas.</p>
+  <p>El curso tiene 4 sesiones. Cada una construye sobre la anterior:</p>
+
+  <div class="card">
+    <p><strong>Sesión 1:</strong> Confianza — reconoces la IA en tu vida</p>
+    <p><strong>Sesión 2:</strong> Autonomía — aprendes a hablarle con criterio</p>
+    <p><strong>Sesión 3:</strong> Criterio — distingues lo real de lo falso</p>
+    <p style="margin-bottom:0"><strong>Sesión 4:</strong> Acción — te proteges y actúas</p>
+  </div>
+
+  <p>Cada sesión termina con un reto práctico. El reto conecta una sesión con la siguiente. Trae tu resultado a la sesión que sigue.</p>
+
+  <div class="highlight">
+    <strong>Formato:</strong> 4 sesiones de 90 min, en línea, los miércoles a las 19:00 hrs. Necesitas internet, una computadora o tableta, y tu celular a la mano.
+  </div>
+</section>
+
+<!-- SESION 1 -->
+<section id="s1">
+  <div class="session-header">
+    <div class="session-badge">Sesión 1</div>
+    <h2>Qué es la inteligencia artificial</h2>
+    <div class="session-date">Miércoles 6 de mayo, 19:00 hrs</div>
+  </div>
+
+  <h3>La IA que ya usas</h3>
+  <p>Marca las que usaste hoy:</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Teclado predictivo (WhatsApp, mensajes)</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">GPS / Waze / Google Maps</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">YouTube / TikTok / Instagram (recomendaciones)</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Filtro de spam en correo</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">App del banco (autorización de transacciones)</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Búsqueda en Google</label></li>
+    <li><input type="checkbox" id="c7"><label for="c7">Asistente de voz (Siri, Alexa, Google)</label></li>
+  </ul>
+
+  <div class="card-accent card">
+    Si marcaste 3 o más, ya interactúas con inteligencia artificial todos los dias.
+  </div>
+
+  <h3>Qué es (y que no es) la IA</h3>
+
+  <div class="card">
+    <p><strong>Definición:</strong> Un sistema que aprende de datos para realizar tareas específicas. No piensa, no siente, no tiene intenciones.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0;">
+    <div class="card" style="margin:0">
+      <h3 style="margin:0 0 8px; font-size:14px; color:var(--gris-medio)">LA IA PUEDE...</h3>
+      <p style="margin:0; font-size:14px">Procesar datos, encontrar patrónes, generar texto e imagenes, traducir, resumir, clasificar.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 style="margin:0 0 8px; font-size:14px; color:var(--gris-medio)">LA IA NO PUEDE...</h3>
+      <p style="margin:0; font-size:14px">Pensar, sentir, entender contexto humano, tener opiniones, distinguir verdad de mentira.</p>
+    </div>
+    <div class="card-dark card" style="margin:0">
+      <h3 style="margin:0 0 8px; font-size:14px; color:var(--amarillo)">PARECE QUE PUEDE, PERO NO...</h3>
+      <p style="margin:0; font-size:14px; color: rgba(255,255,255,0.8)">Saber la verdad (predice lo más probable), ser creativa (combina patrónes), tener criterio (repite lo frecuente, no lo correcto).</p>
+    </div>
+  </div>
+
+  <h3>La metáfora del bibliotecario</h3>
+  <p>Imagina un asistente que se leyo (casi) todos los libros de internet. Cuando le haces una pregunta, no busca la verdad: busca el patrón más probable basado en lo que leyo. Es muy bueno procesando. Pero no tiene criterio para distinguir lo correcto de lo frecuente.</p>
+
+  <h3>Tu primer contacto</h3>
+  <p>Abre cualquiera de estas herramientas y prueba:</p>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <h4>ChatGPT</h4>
+      <p>El más popular. Gratis.</p>
+      <a href="https://chat.openai.com" target="_blank">Abrir ChatGPT</a>
+    </div>
+    <div class="tool-card">
+      <h4>Gemini</h4>
+      <p>De Google. Gratis.</p>
+      <a href="https://gemini.google.com" target="_blank">Abrir Gemini</a>
+    </div>
+  </div>
+
+  <p><strong>3 preguntas para empezar:</strong></p>
+  <ol style="margin:0 0 16px 20px; line-height:2">
+    <li>Explícame qué es la inteligencia artificial como si tuviera 12 años</li>
+    <li>Pregúntale algo que sepas bien. ¿La respuesta es correcta?</li>
+    <li>Pregúntale algo que no sepas. Cómo sabes si la respuesta es buena?</li>
+  </ol>
+
+  <div class="reto-card">
+    <h3>Reto — El diario de la IA</h3>
+    <p>Durante 3 días, anota en tu cuaderno o en las notas de tu celular cada vez que reconozcas inteligencia artificial en tu vida. Trae tu resultado a la sesión 2.</p>
+    <p style="margin-bottom:4px"><strong>Pregúntate cada día:</strong></p>
+    <p style="font-size:14px; margin-bottom:4px">→ Dónde vi IA hoy?</p>
+    <p style="font-size:14px; margin-bottom:4px">→ Qué estaba haciendo la IA por mí?</p>
+    <p style="font-size:14px; margin-bottom:4px">→ Yo decidí usarla o simplemente estaba ahí?</p>
+    <p style="font-size:14px">→ Lo que más me sorprendió fue...</p>
+  </div>
+</section>
+
+<!-- SESION 2 -->
+<section id="s2">
+  <div class="session-header">
+    <div class="session-badge">Sesión 2</div>
+    <h2>Cómo funciona y cómo hablarle</h2>
+    <div class="session-date">Miércoles 20 de mayo, 19:00 hrs</div>
+  </div>
+
+  <h3>Antes y despues</h3>
+
+  <div class="card" style="border-left: 4px solid var(--gris-medio)">
+    <p style="font-size:13px; color:var(--gris-medio); margin-bottom:4px">SIN ESTRUCTURA</p>
+    <p style="margin-bottom:8px"><em>"Hazme una invitacion para un evento del partido"</em></p>
+    <p style="font-size:14px; margin-bottom:0">Resultado: texto genérico, sin tono, sin audiencia. Podria ser de cualquier partido, para cualquier evento, en cualquier pais.</p>
+  </div>
+
+  <div class="card" style="border-left: 4px solid var(--amarillo)">
+    <p style="font-size:13px; color:var(--amarillo); margin-bottom:4px; font-weight:700">CON C.R.E.A.T.I.V.O.</p>
+    <p style="margin-bottom:8px"><em>[C] El PVEM organiza un foro sobre IA y democracia para mayo 2026. [R] Eres un redactor de comunicacion política. [T] Redacta una invitacion formal de 150 palabras. [A] Lideres comunitarios rurales, 35-55 años, tono cercano y respetuoso.</em></p>
+    <p style="font-size:14px; margin-bottom:0">Resultado: texto con tono adecuado, audiencia correcta, longitud precisa, contexto del evento. La herramienta es la misma. La instrucción es lo que cambio.</p>
+  </div>
+</section>
+
+<!-- CREATIVO (standalone) -->
+<section id="creativo" style="background: var(--gris); color: var(--blanco); margin: 0; max-width: 100%; padding: 48px 24px;">
+  <div style="max-width: 640px; margin: 0 auto;">
+  <div class="section-num" style="color: var(--amarillo)">REFERENCIA</div>
+  <h2 style="color: var(--blanco)">C.R.E.A.T.I.V.O.</h2>
+  <p style="color: rgba(255,255,255,0.6); margin-bottom: 24px">8 decisiones que tomas antes de que la IA haga nada</p>
+
+  <table class="creativo-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Elemento</th>
+        <th>Pregúntate</th>
+        <th>Ejemplo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="creativo-letter creativo-essential">C</span></td>
+        <td><strong>Contexto</strong></td>
+        <td>Cuál es la situación?</td>
+        <td style="font-size:12px">"Soy coordinadora de un partido político en Guanajuato"</td>
+      </tr>
+      <tr>
+        <td><span class="creativo-letter creativo-essential">R</span></td>
+        <td><strong>Rol</strong></td>
+        <td>Qué quieres que sea la IA?</td>
+        <td style="font-size:12px">"Eres un redactor de comunicacion política"</td>
+      </tr>
+      <tr>
+        <td><span class="creativo-letter">E</span></td>
+        <td><strong>Ejemplos</strong></td>
+        <td>Puedes darle una referencia?</td>
+        <td style="font-size:12px">"Aqui tienes un ejemplo de invitacion que funciono bien"</td>
+      </tr>
+      <tr>
+        <td><span class="creativo-letter creativo-essential">A</span></td>
+        <td><strong>Audiencia</strong></td>
+        <td>Para quién es?</td>
+        <td style="font-size:12px">"Para lideres comunitarios de 40-60 años"</td>
+      </tr>
+      <tr>
+        <td><span class="creativo-letter creativo-essential">T</span></td>
+        <td><strong>Tarea</strong></td>
+        <td>Qué necesitas que haga?</td>
+        <td style="font-size:12px">"Escribe una invitacion formal de 150 palabras para un evento el 15 de mayo"</td>
+      </tr>
+      <tr>
+        <td><span class="creativo-letter">I</span></td>
+        <td><strong>Instrucciones</strong></td>
+        <td>Cuáles son las reglas?</td>
+        <td style="font-size:12px">"Maximo 150 palabras, tono respetuoso, sin jerga"</td>
+      </tr>
+      <tr>
+        <td><span class="creativo-letter">V</span></td>
+        <td><strong>Voz y tono</strong></td>
+        <td>Cómo debe sonar?</td>
+        <td style="font-size:12px">"Cercano pero profesional, como si hablaras con un vecino"</td>
+      </tr>
+      <tr>
+        <td><span class="creativo-letter">O</span></td>
+        <td><strong>Objetivo</strong></td>
+        <td>Qué quieres lograr?</td>
+        <td style="font-size:12px">"Que confirmen asistencia al evento"</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-accent card" style="margin-top:40px">
+    <p style="font-weight:700; margin-bottom:4px">Si solo recuerdas 4 letras: C — R — T — A</p>
+    <p style="margin-bottom:12px; font-size:14px">Contexto, Rol, Tarea, Audiencia. Los otros 4 se agregan cuando estos ya son naturales. Entre más elementos le des, mejor te responde.</p>
+    <a href="tarjeta-creativo.pdf" download style="display:inline-block; background:var(--gris); color:var(--amarillo); font-family:'DM Mono',monospace; font-size:12px; font-weight:700; padding:8px 18px; border-radius:20px; text-decoration:none">↓ Descargar tarjeta CREATIVO (PDF)</a>
+  </div>
+
+  <h3 style="color:var(--amarillo); margin-top:32px">Cómo armar tu prompt</h3>
+  <p style="color: rgba(255,255,255,0.6); font-size:14px">En tu cuaderno o notas del celular, responde estas preguntas y pega el resultado en ChatGPT, Gemini o la herramienta que prefieras:</p>
+
+  <div style="margin-top:16px; display:grid; gap:12px">
+    <div style="border-left:3px solid var(--amarillo); padding-left:14px">
+      <p style="color:var(--amarillo); font-weight:700; font-size:13px; margin-bottom:2px">[C] CONTEXTO</p>
+      <p style="color:rgba(255,255,255,0.6); font-size:13px; margin:0">¿Cuál es la situación? ¿Quién eres, en qué trabajas, qué está pasando?</p>
+    </div>
+    <div style="border-left:3px solid var(--amarillo); padding-left:14px">
+      <p style="color:var(--amarillo); font-weight:700; font-size:13px; margin-bottom:2px">[R] ROL</p>
+      <p style="color:rgba(255,255,255,0.6); font-size:13px; margin:0">¿Qué papel quieres que tome la IA? Ej: "Eres un redactor de comunicación política"</p>
+    </div>
+    <div style="border-left:3px solid var(--amarillo); padding-left:14px">
+      <p style="color:var(--amarillo); font-weight:700; font-size:13px; margin-bottom:2px">[T] TAREA</p>
+      <p style="color:rgba(255,255,255,0.6); font-size:13px; margin:0">¿Qué necesitas que haga? Sé específico: qué tipo de texto, de qué tema, para cuándo</p>
+    </div>
+    <div style="border-left:3px solid var(--amarillo); padding-left:14px">
+      <p style="color:var(--amarillo); font-weight:700; font-size:13px; margin-bottom:2px">[A] AUDIENCIA</p>
+      <p style="color:rgba(255,255,255,0.6); font-size:13px; margin:0">¿Para quién es el resultado? Edad, perfil, contexto</p>
+    </div>
+    <div style="border-left:3px solid rgba(255,255,255,0.2); padding-left:14px">
+      <p style="color:rgba(255,255,255,0.4); font-weight:500; font-size:13px; margin-bottom:2px">[I] INSTRUCCIONES (opcional)</p>
+      <p style="color:rgba(255,255,255,0.4); font-size:13px; margin:0">Reglas, extensión, formato, qué incluir, qué evitar</p>
+    </div>
+    <div style="border-left:3px solid rgba(255,255,255,0.2); padding-left:14px">
+      <p style="color:rgba(255,255,255,0.4); font-weight:500; font-size:13px; margin-bottom:2px">[V] VOZ Y TONO (opcional)</p>
+      <p style="color:rgba(255,255,255,0.4); font-size:13px; margin:0">Formal, cercano, directo, emotivo, técnico</p>
+    </div>
+    <div style="border-left:3px solid rgba(255,255,255,0.2); padding-left:14px">
+      <p style="color:rgba(255,255,255,0.4); font-weight:500; font-size:13px; margin-bottom:2px">[O] OBJETIVO (opcional)</p>
+      <p style="color:rgba(255,255,255,0.4); font-size:13px; margin:0">¿Qué quieres lograr con este resultado?</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--blanco); margin-top:32px">Evalúa lo que te regresa</h3>
+  <p style="color: rgba(255,255,255,0.6);">Siempre, después de cada respuesta de la IA:</p>
+  <div style="display:grid; gap:12px; margin-top:12px">
+    <div class="card" style="background:rgba(255,255,255,0.08); margin:0">
+      <p style="color:var(--amarillo); font-weight:700; margin-bottom:4px; font-size:14px">1. ¿Puedo verificar esto?</p>
+      <p style="color:rgba(255,255,255,0.6); font-size:13px; margin:0">¿Si la IA dice un dato, puedes confirmarlo con otra fuente?</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,0.08); margin:0">
+      <p style="color:var(--amarillo); font-weight:700; margin-bottom:4px; font-size:14px">2. ¿Suena genérico?</p>
+      <p style="color:rgba(255,255,255,0.6); font-size:13px; margin:0">Si podría ser de cualquier persona para cualquier situación, falta contexto.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,0.08); margin:0">
+      <p style="color:var(--amarillo); font-weight:700; margin-bottom:4px; font-size:14px">3. ¿Esto lo firmaría yo?</p>
+      <p style="color:rgba(255,255,255,0.6); font-size:13px; margin:0">Si no pondrías tu nombre, no está listo.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- RETO S2 (fuera del dark section) -->
+<section>
+  <div class="reto-card">
+    <h3>Reto — Mi primera misión CREATIVO</h3>
+    <p>Resuelve un problema real de tu trabajo usando CREATIVO. Puede ser un correo, un comunicado, un resumen, una propuesta. Anota en tu cuaderno o en las notas de tu celular:</p>
+    <p style="font-size:14px; margin-bottom:4px">→ ¿Qué instrucción le diste a la IA?</p>
+    <p style="font-size:14px; margin-bottom:4px">→ ¿Qué resultado te generó?</p>
+    <p style="font-size:14px; margin-bottom:4px">→ ¿Te sirvió tal cual o le tuviste que cambiar algo?</p>
+    <p style="font-size:14px">→ ¿Qué elemento de CREATIVO hizo la mayor diferencia?</p>
+  </div>
+</section>
+
+<!-- SESION 3 -->
+<section id="s3">
+  <div class="session-header">
+    <div class="session-badge">Sesión 3</div>
+    <h2>Desinformación digital</h2>
+    <div class="session-date">Miércoles 3 de junio, 19:00 hrs</div>
+  </div>
+
+  <h3>Las burbujas algorítmicas</h3>
+  <p>TikTok, YouTube, Instagram no te muestran lo que es verdad. Te muestran lo que te mantiene más tiempo en pantalla. Los extremos generan más reacción, así que el algoritmo los amplifica.</p>
+
+  <div class="card-dark card">
+    <p style="color:var(--amarillo); font-weight:700; margin-bottom:4px">Resultado:</p>
+    <p style="color: rgba(255,255,255,0.8); margin:0">Dos personas en la misma ciudad, con el mismo teléfono, ven universos informativos completamente distintos. La pregunta no es "que es verdad" sino "que me esta mostrando el algoritmo y por que".</p>
+  </div>
+
+  <h3>Señales de alerta</h3>
+
+  <div style="display:grid; gap:12px; margin:16px 0">
+    <div class="card" style="margin:0">
+      <p style="font-weight:700; margin-bottom:8px">Deepfake de video</p>
+      <p style="font-size:14px; margin:0">Movimiento extraño de ojos o boca. Iluminación inconsistente. Audio que no sincroniza. Fuente desconocida.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <p style="font-weight:700; margin-bottom:8px">Audio clonado</p>
+      <p style="font-size:14px; margin:0">Tono "perfecto" sin ruido ambiente. Frases genéricas. Llega por WhatsApp sin contexto verificable.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <p style="font-weight:700; margin-bottom:8px">Noticia falsa</p>
+      <p style="font-size:14px; margin:0">URL extraña. Sin autor ni fecha. Titular alarmista. Medio desconocido. Solo existe en redes sociales.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <p style="font-weight:700; margin-bottom:8px">Imagen generada</p>
+      <p style="font-size:14px; margin:0">Dedos o maños extraños. Fondos borrosos o inconsistentes. Texto ilegible dentro de la imagen.</p>
+    </div>
+  </div>
+
+  <h3>Protocolo de verificación rápida</h3>
+  <p>Antes de compartir cualquier contenido sospechoso:</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="step-num">Paso 1</div>
+      <p style="margin:0"><strong>Quien lo publico?</strong> Si no sabes, busca la fuente original. Si no existe, sospecha.</p>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="step-num">Paso 2</div>
+      <p style="margin:0"><strong>Puedes encontrarlo en otro medio?</strong> Si solo existe en WhatsApp o en un medio desconocido, es una señal de alerta.</p>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="step-num">Paso 3</div>
+      <p style="margin:0"><strong>Pasa la prueba de herramientas?</strong> Usa búsqueda inversa de imagenes o Verificado.mx. Si no pasa, no lo compartas.</p>
+    </div>
+  </div>
+
+  <div class="card-accent card">
+    <p style="margin:0; font-weight:700">Antes de reenviar, verifica. 30 segundos pueden frenar una cadena de desinformación.</p>
+  </div>
+
+  <div class="reto-card">
+    <h3>Reto — Cazador de desinformación</h3>
+    <p>Encuentra algo sospechoso que te llego (por WhatsApp, redes, correo), verificalo con las herramientas de abajo, y trae tu resultado a la sesión 4.</p>
+    <p style="margin-bottom:4px"><strong>Anota en tu cuaderno o notas del celular:</strong></p>
+    <p style="font-size:14px; margin-bottom:4px">→ ¿Qué contenido sospechoso te llegó?</p>
+    <p style="font-size:14px; margin-bottom:4px">→ ¿Qué herramienta usaste para verificarlo?</p>
+    <p style="font-size:14px; margin-bottom:4px">→ ¿Era real o falso? ¿Cómo lo supiste?</p>
+    <p style="font-size:14px">→ ¿Lo habrías compartido antes de verificar?</p>
+  </div>
+</section>
+
+<!-- SESION 4 -->
+<section id="s4">
+  <div class="session-header">
+    <div class="session-badge">Sesión 4</div>
+    <h2>Regulación de la IA en la vida democrática</h2>
+    <div class="session-date">Miércoles 17 de junio, 19:00 hrs</div>
+  </div>
+
+  <h3>Checklist de seguridad digital</h3>
+  <p>Hazlo ahora. Cada punto toma menos de 5 minutos:</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="s1c"><label for="s1c"><strong>Contraseña segura</strong> — mínimo 12 caracteres, sin fecha de nacimiento, sin nombre de mascota</label></li>
+    <li><input type="checkbox" id="s2c"><label for="s2c"><strong>2FA en WhatsApp</strong> — Ajustes → Cuenta → Verificación en dos pasos → Activar</label></li>
+    <li><input type="checkbox" id="s3c"><label for="s3c"><strong>2FA en correo</strong> — Cuenta de Google → Seguridad → Verificación en dos pasos</label></li>
+    <li><input type="checkbox" id="s4c"><label for="s4c"><strong>Permisos de apps revisados</strong> — Configuración → Privacidad → quien tiene acceso a cámara, micrófono, ubicación?</label></li>
+    <li><input type="checkbox" id="s5c"><label for="s5c"><strong>No abrir links sospechosos</strong> — aunque vengan de contactos conocidos. Señales: urgencia, errores, remitente raro</label></li>
+  </ul>
+
+  <div style="margin:20px 0">
+    <a href="checklist-seguridad.pdf" download style="display:inline-block; background:var(--amarillo); color:var(--gris); font-family:'DM Mono',monospace; font-size:12px; font-weight:700; padding:8px 18px; border-radius:20px; text-decoration:none">↓ Descargar checklist + derechos ARCO (PDF)</a>
+  </div>
+
+  <h3>Tus derechos ARCO</h3>
+  <p>Existen desde 2010 en México y casi nadie los conoce:</p>
+  <table class="arco-table">
+    <thead><tr><th></th><th>Derecho</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td class="arco-letter">A</td><td><strong>Acceso</strong></td><td>Pedirle a cualquier empresa qué datos tiene de ti</td></tr>
+      <tr><td class="arco-letter">R</td><td><strong>Rectificación</strong></td><td>Que corrijan datos incorrectos o desactualizados</td></tr>
+      <tr><td class="arco-letter">C</td><td><strong>Cancelación</strong></td><td>Que eliminen tus datos de su base</td></tr>
+      <tr><td class="arco-letter">O</td><td><strong>Oposición</strong></td><td>Que no usen tus datos para fines que no autorizaste</td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight">
+    Te han marcado de un banco donde no tienes cuenta? Alguien vendio tus datos. Tienes derecho a saber quien y a pedir que paren.
+  </div>
+
+  <h3>Los 6 vacios legislativos en Mexico</h3>
+  <p>Todo lo que vimos en estas 4 sesiones — deepfakes, algoritmos, IA en campañas, uso de datos — ninguno esta regulado de forma especifica en Mexico:</p>
+
+  <ol style="margin: 0 0 16px 20px; line-height:2.2">
+    <li><strong>Deepfakes electorales</strong> — no hay ley que prohiba videos o audios falsos de políticos en campaña</li>
+    <li><strong>IA en campañas</strong> — no hay obligación de transparencia cuando un partido usa IA para segmentar o crear contenido</li>
+    <li><strong>Bots en redes sociales</strong> — no hay regulación de cuentas automatizadas en periodos electorales</li>
+    <li><strong>Algoritmos y desinformación</strong> — las plataformas no tienen obligación de neutralidad en contexto electoral</li>
+    <li><strong>Datos inferenciales</strong> — la IA puede deducir información sobre ti que nunca le diste. Los derechos ARCO no lo cubren</li>
+    <li><strong>IA en decisiones publicas</strong> — no hay marco para IA en selección de beneficiarios, vigilancia ciudadana o servicios del Estado</li>
+  </ol>
+
+  <div class="card-dark card">
+    <p style="color:var(--amarillo); font-weight:700; margin-bottom:4px">La pregunta no es si va a pasar.</p>
+    <p style="color:rgba(255,255,255,0.8); margin:0">Ya esta pasando. La pregunta es si va a pasar con reglas o sin ellas, y quienes van a escribir esas reglas.</p>
+  </div>
+
+  <h3>Mis compromisos</h3>
+  <p>Elige 3 acciones personales y 3 políticas. Anótalas en tu cuaderno y revísalas en 2 semanas.</p>
+
+  <p><strong>Acciones personales (ejemplos):</strong></p>
+  <div class="card" style="margin:8px 0 20px">
+    <p style="font-size:14px; margin-bottom:4px">→ Activar verificación en dos pasos en mis cuentas</p>
+    <p style="font-size:14px; margin-bottom:4px">→ Verificar una noticia antes de reenviarla</p>
+    <p style="font-size:14px; margin:0">→ Usar CREATIVO para preparar mis documentos</p>
+  </div>
+
+  <p><strong>Acciones políticas (ejemplos):</strong></p>
+  <div class="card" style="margin:8px 0 20px">
+    <p style="font-size:14px; margin-bottom:4px">→ Compartir lo aprendido con mi equipo o bancada</p>
+    <p style="font-size:14px; margin-bottom:4px">→ Proponer una política interna de uso ético de IA en campaña</p>
+    <p style="font-size:14px; margin:0">→ Apoyar o presentar una iniciativa sobre regulación de IA</p>
+  </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section id="herramientas">
+  <div class="section-num">REFERENCIA</div>
+  <h2>Herramientas</h2>
+  <p>Todo lo que usamos en el curso, con link directo:</p>
+
+  <h3>Herramientas de IA</h3>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <h4>ChatGPT</h4>
+      <p>Conversacion con IA. El más popular.</p>
+      <a href="https://chat.openai.com" target="_blank">Abrir</a>
+    </div>
+    <div class="tool-card">
+      <h4>Gemini</h4>
+      <p>IA de Google. Integrada con tu cuenta.</p>
+      <a href="https://gemini.google.com" target="_blank">Abrir</a>
+    </div>
+    <div class="tool-card">
+      <h4>Perplexity</h4>
+      <p>IA que busca y cita fuentes.</p>
+      <a href="https://perplexity.ai" target="_blank">Abrir</a>
+    </div>
+    <div class="tool-card">
+      <h4>Teachable Machine</h4>
+      <p>Entrena una IA sin programar.</p>
+      <a href="https://teachablemachine.withgoogle.com/train" target="_blank">Abrir</a>
+    </div>
+  </div>
+
+  <h3>Verificación de información</h3>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <h4>Google Lens</h4>
+      <p>Búsqueda inversa de imagenes. Verifica el origen de una foto.</p>
+      <a href="https://lens.google.com" target="_blank">Abrir</a>
+    </div>
+    <div class="tool-card">
+      <h4>Verificado.mx</h4>
+      <p>Fact-checking en contexto mexicano.</p>
+      <a href="https://verificado.com.mx" target="_blank">Abrir</a>
+    </div>
+    <div class="tool-card">
+      <h4>El Sabueso</h4>
+      <p>Verificación de declaraciones políticas (Animal Político).</p>
+      <a href="https://animalpolítico.com/sabueso" target="_blank">Abrir</a>
+    </div>
+    <div class="tool-card">
+      <h4>InVID / WeVerify</h4>
+      <p>Verificar videos manipulados.</p>
+      <a href="https://weverify.eu" target="_blank">Abrir</a>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSARIO -->
+<section id="glosario">
+  <div class="section-num">REFERENCIA</div>
+  <h2>Glosario</h2>
+  <p>Términos clave del curso, en lenguaje accesible:</p>
+
+  <dl style="margin-top:16px">
+    <dt style="font-weight:700; margin-top:16px">Inteligencia artificial (IA)</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Sistema que aprende de datos para realizar tareas específicas. No piensa ni siente.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Algoritmo</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Conjunto de reglas que una computadora sigue para tomar decisiones. El de YouTube decide que videos te muestra.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Prompt</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">La instrucción que le das a la IA. La calidad del prompt determina la calidad de la respuesta.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Token</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">La unidad mínima que la IA lee. Puede ser una palabra, parte de una palabra o un signo de puntuación.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Modelo de lenguaje (LLM)</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">El "cerebro" de herramientas como ChatGPT. Predice la siguiente palabra más probable basándose en patrónes.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Deepfake</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Video, imagen o audio generado con IA para hacer parecer que alguien dijo o hizo algo que nunca paso.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Burbuja algorítmica</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Cuando el algoritmo solo te muestra contenido que confirma lo que ya crees, aislándote de otras perspectivas.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Sesgo algorítmico</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Cuando la IA reproduce prejuicios que estaban en los datos con los que aprendio.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Alucinación</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Cuando la IA genera información que suena plausible pero es falsa. No lo hace a propósito: no distingue verdad de patrón.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Phishing</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Intento de engañarte para que reveles datos personales (contraseñas, datos bancarios) mediante mensajes o sitios falsos.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Verificación en dos pasos (2FA)</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Capa extra de seguridad que pide un código además de tu contraseña. Protege aunque alguien tenga tu clave.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Derechos ARCO</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Acceso, Rectificación, Cancelación, Oposición. Tus derechos sobre los datos personales que empresas guardan de ti. Ley vigente desde 2010.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Dato inferencial</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--gris-línea)">Información que la IA deduce sobre ti sin que tu la hayas dado. Ejemplo: predecir tu orientación política a partir de tus likes.</dd>
+
+    <dt style="font-weight:700; margin-top:8px">Framework CREATIVO</dt>
+    <dd style="color:var(--gris-medio); font-size:14px; margin-left:0; margin-bottom:8px;">Método de 8 elementos (Contexto, Rol, Ejemplos, Audiencia, Tarea, Instrucciones, Voz, Objetivo) para dar instrucciónes claras a la IA.</dd>
+  </dl>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logos">
+    <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 0C77.6 0 100 22.4 100 50C100 50 75 25 50 50C25 25 0 50 0 50C0 22.4 22.4 0 50 0Z" fill="white"/>
+    </svg>
+    <span class="logo-text">Casa Antena</span>
+  </div>
+  <p>IA, Política y Democracia<br>Tus derechos, tus herramientas, tu criterio</p>
+  <p style="margin-top:8px">Mayo – Junio 2026</p>
+  <div class="leyenda">
+    Este material fue financiado con recursos publicos del Instituto Nacional Electoral, bajo los líneamientos del Programa Anual de Trabajo del partido. El contenido es responsabilidad de quienes lo producen y no representa la posicion del INE.
+  </div>
+</footer>
+
+<script>
+// Highlight active nav on scroll
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('nav a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 80;
+    if (scrollY >= top) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
