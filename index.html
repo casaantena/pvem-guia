@@ -8,12 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,300&family=DM+Mono:wght@400;500&family=Jost:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --gris: #282828;
-  --amarillo: #FFCC33;
+  /* Paleta PVEM Guanajuato */
+  --gris: #1F6E3A;          /* Verde oscuro PVEM (era gris oscuro) — fondos dramáticos */
+  --amarillo: #5FBE49;       /* Verde brillante PVEM (era amarillo) — acentos */
+  --texto: #1A1A1A;          /* Color de texto cuerpo */
   --blanco: #FFFFFF;
-  --gris-claro: #F5F5F5;
-  --gris-medio: #888888;
-  --gris-línea: #E0E0E0;
+  --gris-claro: #F5F8F5;     /* Fondo claro con tinte verde */
+  --gris-medio: #5C6B5C;
+  --gris-línea: #D6DCD6;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -21,7 +23,7 @@
 body {
   font-family: 'DM Sans', -apple-system, sans-serif;
   font-weight: 300;
-  color: var(--gris);
+  color: var(--texto);
   background: var(--blanco);
   font-size: 16px;
   line-height: 1.6;
@@ -53,8 +55,8 @@ nav a {
   transition: background 0.2s;
   flex-shrink: 0;
 }
-nav a:hover, nav a:active { background: rgba(255,204,51,0.2); }
-nav a.active { background: var(--amarillo); color: var(--gris); }
+nav a:hover, nav a:active { background: rgba(95,190,73,0.2); }
+nav a.active { background: var(--amarillo); color: var(--blanco); }
 
 /* HERO */
 .hero {
@@ -65,14 +67,11 @@ nav a.active { background: var(--amarillo); color: var(--gris); }
 }
 .hero-logo {
   display: inline-block;
-  background: #ffffff;
-  padding: 14px 22px;
-  border-radius: 14px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
   line-height: 0;
 }
 .hero-logo img {
-  height: 64px;
+  height: 84px;
   width: auto;
   display: block;
 }
@@ -172,7 +171,7 @@ p { margin-bottom: 16px; }
 .session-header .session-badge {
   display: inline-block;
   background: var(--amarillo);
-  color: var(--gris);
+  color: var(--blanco);
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   font-weight: 700;
@@ -227,7 +226,7 @@ p { margin-bottom: 16px; }
 }
 .card-accent {
   background: var(--amarillo);
-  color: var(--gris);
+  color: var(--blanco);
 }
 .card h3 { margin-top: 0; }
 .card-dark h3 { color: var(--amarillo); }
@@ -263,7 +262,7 @@ p { margin-bottom: 16px; }
   width: 32px;
   height: 32px;
   background: var(--amarillo);
-  color: var(--gris);
+  color: var(--blanco);
   border-radius: 8px;
   align-items: center;
   justify-content: center;
@@ -304,7 +303,7 @@ p { margin-bottom: 16px; }
   display: inline-block;
   font-family: 'DM Mono', monospace;
   font-size: 12px;
-  color: var(--gris);
+  color: var(--blanco);
   background: var(--amarillo);
   padding: 6px 14px;
   border-radius: 20px;
@@ -368,7 +367,7 @@ p { margin-bottom: 16px; }
 }
 .arco-table th {
   background: var(--amarillo);
-  color: var(--gris);
+  color: var(--blanco);
   padding: 10px 12px;
   text-align: left;
   font-weight: 700;
@@ -406,8 +405,15 @@ footer .logos {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 24px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+footer .impulsado {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
 }
 footer .logo-text {
   font-family: 'Jost', -apple-system, sans-serif;
@@ -862,7 +868,7 @@ footer .leyenda {
   </ul>
 
   <div style="margin:20px 0">
-    <a href="checklist-seguridad.pdf" download style="display:inline-block; background:var(--amarillo); color:var(--gris); font-family:'DM Mono',monospace; font-size:12px; font-weight:700; padding:8px 18px; border-radius:20px; text-decoration:none">↓ Descargar checklist + derechos ARCO (PDF)</a>
+    <a href="checklist-seguridad.pdf" download style="display:inline-block; background:var(--amarillo); color:var(--blanco); font-family:'DM Mono',monospace; font-size:12px; font-weight:700; padding:8px 18px; border-radius:20px; text-decoration:none">↓ Descargar checklist + derechos ARCO (PDF)</a>
   </div>
 
   <h3>Tus derechos ARCO</h3>
@@ -1024,8 +1030,9 @@ footer .leyenda {
 
 <!-- FOOTER -->
 <footer>
-  <div class="logos" aria-label="Casa Antena">
-    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" aria-hidden="true">
+  <div class="logos" aria-label="Impulsado por Casa Antena">
+    <span class="impulsado">Impulsado por</span>
+    <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" aria-hidden="true">
       <path d="M 0 50 A 50 50 0 0 1 100 50 L 100 100 L 50 50 L 0 100 Z"/>
     </svg>
     <span class="logo-text"><span class="casa">Casa</span><span class="antena">Antena</span></span>
