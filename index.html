@@ -60,8 +60,21 @@ nav a.active { background: var(--amarillo); color: var(--gris); }
 .hero {
   background: var(--gris);
   color: var(--blanco);
-  padding: 60px 24px 48px;
+  padding: 48px 24px;
   text-align: center;
+}
+.hero-logo {
+  display: inline-block;
+  background: #ffffff;
+  padding: 14px 22px;
+  border-radius: 14px;
+  margin-bottom: 32px;
+  line-height: 0;
+}
+.hero-logo img {
+  height: 64px;
+  width: auto;
+  display: block;
 }
 .hero-label {
   font-family: 'DM Mono', monospace;
@@ -471,9 +484,9 @@ footer .leyenda {
 
 <!-- HERO -->
 <div class="hero" id="inicio">
+  <div class="hero-logo"><img src="logo-pvem-gto.png" alt="Partido Verde Ecologista de México — Guanajuato"></div>
   <div class="hero-label">Guía del participante</div>
   <h1>IA, Política y <span>Democracia</span></h1>
-  <p>Tus derechos, tus herramientas, tu criterio</p>
   <div class="hero-dates">
     <div class="hero-date">
       <div class="num">S1</div>
@@ -1017,7 +1030,7 @@ footer .leyenda {
     </svg>
     <span class="logo-text"><span class="casa">Casa</span><span class="antena">Antena</span></span>
   </div>
-  <p>IA, Política y Democracia<br>Tus derechos, tus herramientas, tu criterio</p>
+  <p>IA, Política y Democracia</p>
   <p style="margin-top:8px">Mayo – Junio 2026</p>
   <div class="leyenda">
     Este curso es desarrollado en el marco del Programa Anual de Trabajo (PAT) para promover el desarrollo de actividades específicas 2026, del Comité Ejecutivo Estatal de Guanajuato del Partido Verde de México.
